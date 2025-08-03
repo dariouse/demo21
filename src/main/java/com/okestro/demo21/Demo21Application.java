@@ -1,0 +1,16 @@
+package com.okestro.demo21;
+
+import org.springframework.cloud.openfeign.EnableFeignClients;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+@EnableFeignClients
+public class Demo21Application {
+
+    public static void main(String[] args) {
+
+        SpringApplication.run(Demo21Application.class, args);
+    }
+
+}

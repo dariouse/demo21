@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: demo21
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8081
+  tomcat:
+    threads:
+      max: 10
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 100000
+        readTimeout: 100000
+
+
+
