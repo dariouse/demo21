@@ -11,6 +11,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.locks.ReentrantLock;
 
 @Slf4j
 @RestController
@@ -18,13 +19,27 @@ import java.util.concurrent.Future;
 public class TestController {
 
     private final TestService testService;
+    // --- 요청 카운트 관리 ---
+    private final ReentrantLock lock = new ReentrantLock();
+    private int totalRequests = 0;
+
+    private int incAndGetInFlight() {
+        lock.lock();
+        try {
+            totalRequests++;
+            return totalRequests;
+        } finally {
+            lock.unlock();
+        }
+    }
 
     @GetMapping("/test")
-    public String test() throws Exception {
+    public String test() {
 
-        log.info("Request {}", Thread.currentThread());
+        int now = incAndGetInFlight();
+
+        log.info("Request {} {}", Thread.currentThread(), now);
         var result = testService.Instance();
-        log.info("Response {}", Thread.currentThread());
 
         return "OK";
     }
